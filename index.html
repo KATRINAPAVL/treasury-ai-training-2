@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Applied AI training for the Treasury team — Citadele. One hour, four hands-on exercises, copy-ready prompts.">
+<title>Treasury AI Training — Citadele</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEGklEQVR42t2XXWhcRRiGn5k5Z7PZ7G4SW4sopmpNhLZEJVB6U2+KiBasIATUWpGq1auIUkEF9ULxrt5YRO+kYu9EUlAQLwoFEX9aii2JTf2ptbbGms3PbjbZMzOfF3OSTTSJ+bXgwGHhzJ6Zd77v/b73HXWBrcJVHJqrPKJlf6kApcMvChAQAS9rDEAr0BqsRaQKWARBoYEYRQyRCUC8X2UAxiBuAvHjaNNCfEs75voNqEyMHy3jLg7ifr2EtyMosiiVDVFZFQBG412JuG0TTc88RG73TqL2jeG06ZDxKnbgPBOffUHl/Y9JzvT/Kwi1qCowCu/GKOzfS/Obz6Nbi/U5LyH/SoVnCkwtYejhA1Q+6kXrAji/zAgYjXejtLzxIsWXngrvrA08EEB8IKN4xAsoUM6jGjKohiyImwVsaQCMwbsShf37wuaJDSGPokAwo2dVsprKhhHc5StUez9Hk5/39AsD0BrxVeKbb6PlrRfCIpEJp/EetCY50Uflw15s309gDPEdHTTuvptM12Yqh47gyoPo6BqwbhkcSE+/7r2DND35YFgkMtOblw8epnTgdcRX03MIYNGqhYYdXdS+Oo1MVkOEFmDZ3ACUAknQ69Zz3Q+foIv5OuGMZuLT4wzetwetiygThdxPfWctwjiKxjQ9yylDo/G2SuNdXejmlMEm7XoijL5yCKUi0AZJ7D86pNL5AFZkJVrgyWzvDItI2tW0wp49T+3EGRS5uXMrBMAiKxAjATBEt7bVSygNc3J6AO/LoM0aqqEIiqjecGbUsft9CHCpCK21HOs5pr37D/yAAnDI2PjMnIQPWoqraiPmAaAQLPbCpfr+aRqijo0oGhbsbquWguRk/2wfIBB3dhDd2Iao2twp+htnlgfAC4osk8e+DqVmdFjUOVS2gXzPI3g/EjRB67oSGh26pdiVAvAo3Ugy0M/k8W9T+jswoRUXeh4l/0A3rvYb4sdBLCIJ4sp4W0IVisDiUmSeY8Nr81aAVPEXR8jtvX+6DU/N5brvwTRfi/9zGBKPLuTJ3LmFQs8TtL77Kv7KMJOnvkGZ3AoMSeoF1h9+m9yeXVBLIBOnpJwRsNIoGF3XDMCe/ZnLm3eBX1iMFq4nL2idY+jpl6l9+V3YPLHBhIhMt2LdWgybT72rJUSb2sju3IGXSj1ySwYgAhIhlQn+uPdxqkePQRzV3VDqjiQJTxAtE4AaTbxtC2AXrIrFeUKlEakBjqZ93RSefYx4a/u8f7f9P1L54Cjld44gpTHAzMsDteirWXoKLyPoqJnM9tvJbOskuukGVEMGXxrBnvuF2sk+klPf4+0wmqYZZoUVApjhlHAWoYqQzOjdgZmKGEU29IhFyPLSb0YuuFyl86i5cuslkNQuTrSWdzecMh3/h9vxX37wyobwrZ7XAAAAAElFTkSuQmCC">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#E3002C; --dark:#251F30; --pink:#FFB3B3; --grey:#675F6B; --purple:#804F91;
+  --bg:#ffffff; --surface:#F9F9F9; --surface2:#F0EFF1;
+  --border:#E2E0E4; --border-med:#C8C4CC;
+  --text:#251F30; --text-muted:#3A3440; --text-dim:#675F6B;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;font-size:14px;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+.sidebar-logo{padding:20px 22px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.c-icon{width:36px;height:36px;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:21px;font-weight:700;color:#fff;}
+.logo-brand{font-size:17px;font-weight:700;color:var(--dark);line-height:1.1;}
+.logo-sub{font-size:10px;font-weight:400;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase;margin-top:2px;}
+.prog-wrap{padding:12px 22px;border-bottom:1px solid var(--border);}
+.prog-label{font-size:11px;color:var(--text-muted);font-weight:500;margin-bottom:6px;display:flex;justify-content:space-between;}
+.prog-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--red);border-radius:2px;transition:width .5s ease;}
+.nav-sec{padding:7px 0;border-bottom:1px solid var(--border);}
+.nav-sec-label{font-size:9px;font-weight:700;letter-spacing:.12em;color:var(--text-dim);text-transform:uppercase;padding:5px 22px 3px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 22px;cursor:pointer;transition:all .15s;border-left:3px solid transparent;font-size:13px;font-weight:400;color:var(--text-muted);user-select:none;}
+.nav-item:hover{background:var(--surface2);color:var(--text);}
+.nav-item.active{border-left-color:var(--red);background:#FFF0F2;color:var(--text);font-weight:500;}
+.nav-num{font-size:10px;font-weight:500;color:var(--text-dim);min-width:24px;}
+.nav-item.active .nav-num{color:var(--red);}
+.nav-chk{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border-med);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;flex-shrink:0;transition:all .25s;}
+.nav-item.done .nav-chk{background:var(--red);border-color:var(--red);}
+
+/* MAIN */
+.main{margin-left:260px;min-height:100vh;background:#fff;}
+.topbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);padding:11px 48px;display:flex;align-items:center;justify-content:space-between;z-index:50;}
+.crumb{font-size:12px;color:var(--text-muted);}
+.crumb span{color:var(--red);font-weight:500;}
+.topbar-btns{display:flex;gap:8px;}
+.btn{padding:7px 18px;border-radius:4px;font-size:13px;font-family:'Roboto',sans-serif;font-weight:500;cursor:pointer;transition:all .15s;border:none;}
+.btn-ghost{background:transparent;border:1px solid var(--border-med);color:var(--text-muted);}
+.btn-ghost:hover{border-color:var(--dark);color:var(--dark);}
+.btn-primary{background:var(--red);color:#fff;}
+.btn-primary:hover{background:#c40026;}
+
+/* SLIDES */
+.slide{display:none;padding:42px 48px 72px;animation:fadeIn .3s ease;max-width:920px;margin:0 auto;}
+.slide.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.stag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin-bottom:12px;background:rgba(227,0,44,.1);padding:4px 9px;border-radius:2px;}
+h2{font-size:32px;font-weight:700;color:var(--dark);line-height:1.18;margin-bottom:14px;letter-spacing:-.01em;}
+h2 em{color:var(--red);font-style:normal;}
+.subtitle{font-size:15px;font-weight:400;color:var(--text-muted);line-height:1.65;margin-bottom:28px;max-width:680px;}
+.divider{height:1px;background:var(--border);margin:24px 0;}
+.sh{font-size:12px;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;margin-top:22px;}
+.sh:first-child{margin-top:0;}
+
+/* tip / info boxes */
+.tip-box{background:#FFF8F9;border:1px solid rgba(227,0,44,.18);border-left:3px solid var(--red);border-radius:4px;padding:13px 16px;font-size:13px;color:var(--text-muted);line-height:1.6;margin-top:14px;}
+.tip-box strong{color:var(--dark);}
+.info-box{background:#fff;border:1px solid var(--border);border-left:3px solid var(--purple);border-radius:4px;padding:13px 16px;font-size:13px;color:var(--text-muted);line-height:1.6;margin-top:12px;}
+.info-box strong{color:var(--dark);}
+.warn-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--grey);border-radius:4px;padding:13px 16px;font-size:13px;color:var(--text-muted);line-height:1.6;margin-top:12px;}
+.warn-box strong{color:var(--dark);}
+.amber-box{background:#FFF7EE;border:1px solid #F4D7B0;border-left:3px solid #C77A1B;border-radius:4px;padding:13px 16px;font-size:13px;color:var(--text-muted);line-height:1.6;margin:14px 0;}
+.amber-box strong{color:#8C540D;}
+
+/* stat row */
+.stat-row{display:flex;gap:14px;margin-bottom:26px;flex-wrap:wrap;}
+.stat-card{background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:4px;padding:16px 20px;min-width:110px;}
+.stat-val{font-size:28px;font-weight:700;color:var(--red);line-height:1;}
+.stat-lbl{font-size:11.5px;color:var(--text-muted);margin-top:4px;}
+
+/* agenda */
+.agenda-list{display:flex;flex-direction:column;gap:7px;}
+.agenda-item{display:flex;align-items:flex-start;gap:16px;padding:12px 16px;background:#fff;border:1px solid var(--border);border-radius:5px;cursor:pointer;transition:all .15s;}
+.agenda-item:hover{border-color:var(--border-med);background:var(--surface);}
+.agenda-item.cur{border-color:var(--red);border-left:3px solid var(--red);background:#FFF8F9;padding-left:14px;}
+.agenda-time{font-size:11px;font-weight:700;color:var(--red);min-width:48px;margin-top:2px;}
+.agenda-title{font-size:14px;font-weight:700;margin-bottom:2px;color:var(--dark);}
+.agenda-desc{font-size:12.5px;font-weight:400;color:var(--text-muted);}
+
+/* grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px;}
+
+/* card */
+.card{background:#fff;border:1px solid var(--border);border-radius:6px;padding:16px 18px 16px 22px;position:relative;overflow:hidden;transition:all .15s;}
+.card:hover{border-color:var(--border-med);box-shadow:0 2px 8px rgba(37,31,48,.06);}
+.card::after{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;}
+.card.red::after{background:var(--red);}
+.card.purple::after{background:var(--purple);}
+.card.dark::after{background:var(--dark);}
+.card.grey::after{background:var(--grey);}
+.card-icon-wrap{width:34px;height:34px;border-radius:8px;background:rgba(128,79,145,.10);display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+.card-icon-wrap svg{width:18px;height:18px;stroke:var(--purple);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.card h3{font-size:14px;font-weight:700;margin-bottom:6px;color:var(--dark);}
+.card p{font-size:13px;color:var(--text-muted);line-height:1.55;font-weight:400;}
+.card ul{font-size:12.5px;color:var(--text-muted);font-weight:400;line-height:1.7;padding-left:15px;margin-top:6px;}
+.card ul li{margin-bottom:2px;}
+
+/* code / prompt block */
+.code{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:4px;padding:14px 16px;font-family:'Roboto',sans-serif;font-size:13px;line-height:1.7;color:var(--dark);margin-bottom:8px;white-space:pre-wrap;}
+.code .c{color:var(--text-dim);font-style:normal;font-weight:400;}
+.code .k{color:var(--purple);font-weight:700;}
+.code .e{color:var(--red);font-weight:500;}
+.code .v{color:var(--grey);}
+.code-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--red);text-transform:uppercase;margin-bottom:6px;display:block;}
+
+/* tables */
+.t{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px;background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.t thead tr{background:var(--dark);}
+.t th{padding:10px 14px;text-align:left;color:#fff;font-weight:500;font-size:11px;letter-spacing:.05em;text-transform:uppercase;}
+.t td{padding:10px 14px;color:var(--text-muted);font-weight:400;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;}
+.t tr:last-child td{border-bottom:none;}
+.t tr:nth-child(even) td{background:var(--surface);}
+.t .ok{color:#0e8a4f;font-weight:700;}
+.t .nok{color:var(--grey);font-weight:700;}
+.t .care{color:#C77A1B;font-weight:700;}
+.t .red{color:var(--red);font-weight:700;}
+
+/* tag pills */
+.tag-pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:2px;letter-spacing:.04em;}
+.tag-ok{background:rgba(14,138,79,.12);color:#0e8a4f;}
+.tag-amber{background:rgba(199,122,27,.12);color:#C77A1B;}
+.tag-red{background:rgba(227,0,44,.1);color:var(--red);}
+.tag-grey{background:rgba(103,95,107,.12);color:var(--grey);}
+.tag-purple{background:rgba(128,79,145,.12);color:var(--purple);}
+
+/* prompt anatomy highlights */
+.prompt-box{background:#fff;border:1px solid var(--border);border-radius:6px;padding:18px 22px;font-size:13.5px;line-height:2;margin-bottom:14px;}
+.hp{background:rgba(128,79,145,.11);color:var(--purple);border-radius:2px;padding:1px 5px;font-weight:500;}
+.ht{background:rgba(227,0,44,.09);color:var(--red);border-radius:2px;padding:1px 5px;font-weight:500;}
+.hc{background:rgba(37,31,48,.07);color:var(--dark);border-radius:2px;padding:1px 5px;font-weight:500;}
+.hf{background:rgba(103,95,107,.11);color:var(--grey);border-radius:2px;padding:1px 5px;font-weight:500;}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-muted);font-weight:500;}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+
+/* exercise / hands-on box */
+.exercise{background:#fff;border:1px solid var(--border);border-radius:6px;padding:0;margin-bottom:16px;overflow:hidden;}
+.ex-hdr{background:var(--dark);padding:11px 18px;display:flex;align-items:center;gap:10px;}
+.ex-num{background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:2px;letter-spacing:.06em;}
+.ex-title{color:#fff;font-size:13px;font-weight:700;}
+.ex-time{margin-left:auto;color:rgba(255,255,255,.55);font-size:11px;}
+.ex-body{padding:16px 20px;}
+.ex-body p{font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:8px;}
+.ex-body p:last-child{margin-bottom:0;}
+.ex-body strong{color:var(--dark);}
+.ex-step{font-size:12.5px;color:var(--text-muted);margin-bottom:6px;padding-left:24px;position:relative;line-height:1.6;}
+.ex-step::before{content:counter(s);counter-increment:s;position:absolute;left:0;top:1px;width:18px;height:18px;background:rgba(227,0,44,.1);color:var(--red);font-size:10px;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.ex-steps{counter-reset:s;margin-top:8px;}
+
+/* checklist */
+.chk-list{list-style:none;padding:0;margin:0;}
+.chk-list li{padding:9px 0 9px 28px;position:relative;font-size:13px;color:var(--text-muted);line-height:1.55;border-bottom:1px solid var(--border);}
+.chk-list li:last-child{border-bottom:none;}
+.chk-list li::before{content:'';position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:4px;background:rgba(128,79,145,.10);}
+.chk-list li::after{content:'';position:absolute;left:5px;top:14px;width:9px;height:5px;border-left:2px solid var(--purple);border-bottom:2px solid var(--purple);transform:rotate(-45deg);}
+.chk-list li strong{color:var(--dark);}
+
+/* x-list (for don'ts) */
+.x-list{list-style:none;padding:0;margin:0;}
+.x-list li{padding:9px 0 9px 28px;position:relative;font-size:13px;color:var(--text-muted);line-height:1.55;border-bottom:1px solid var(--border);}
+.x-list li:last-child{border-bottom:none;}
+.x-list li::before{content:'';position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:4px;background:rgba(103,95,107,.12);}
+.x-list li::after{content:'×';position:absolute;left:5px;top:7px;color:var(--grey);font-size:18px;font-weight:700;line-height:1;}
+.x-list li strong{color:var(--dark);}
+
+/* 4-cell quadrant */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.quad-cell{background:#fff;border:1px solid var(--border);border-radius:6px;padding:14px 16px;border-top:3px solid var(--grey);}
+.quad-cell.ok{border-top-color:#0e8a4f;}
+.quad-cell.care{border-top-color:#C77A1B;}
+.quad-cell.review{border-top-color:var(--purple);}
+.quad-cell.no{border-top-color:var(--grey);}
+.quad-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.quad-cell.ok .quad-lbl{color:#0e8a4f;}
+.quad-cell.care .quad-lbl{color:#C77A1B;}
+.quad-cell.review .quad-lbl{color:var(--purple);}
+.quad-cell.no .quad-lbl{color:var(--grey);}
+.quad-cell ul{font-size:12.5px;color:var(--text-muted);font-weight:400;line-height:1.65;padding-left:14px;}
+.quad-cell ul li{margin-bottom:3px;}
+
+/* flow diagram */
+.flow{display:flex;align-items:stretch;gap:0;margin:18px 0;}
+.flow-step{flex:1;background:#fff;border:1px solid var(--border);border-radius:6px;padding:14px 12px;text-align:center;position:relative;}
+.flow-step+.flow-step{margin-left:18px;}
+.flow-step+.flow-step::before{content:'→';position:absolute;left:-15px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--border-med);font-weight:700;}
+.flow-icon-wrap{width:34px;height:34px;border-radius:8px;background:rgba(128,79,145,.10);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;}
+.flow-icon-wrap svg{width:18px;height:18px;stroke:var(--purple);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.flow-title{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.flow-desc{font-size:11.5px;color:var(--text-muted);font-weight:400;line-height:1.45;}
+.flow-step.red{border-top:3px solid var(--red);}
+.flow-step.purple{border-top:3px solid var(--purple);}
+.flow-step.dark{border-top:3px solid var(--dark);}
+.flow-step.grey{border-top:3px solid var(--grey);}
+
+/* model card */
+.model-card{border:1px solid var(--border);border-radius:7px;overflow:hidden;margin-bottom:10px;}
+.mc-hdr{padding:11px 16px;display:flex;align-items:center;gap:10px;background:var(--surface);border-bottom:1px solid var(--border);}
+.mc-badge{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0;}
+.mc-name{font-size:13px;font-weight:700;color:var(--dark);}
+.mc-tag{font-size:11px;color:var(--text-muted);font-weight:400;margin-left:4px;}
+.mc-status{margin-left:auto;font-size:10px;font-weight:700;padding:3px 9px;border-radius:2px;letter-spacing:.06em;}
+.mc-body{padding:12px 16px;background:#fff;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.mc-cell{background:var(--surface);border-radius:4px;padding:10px 12px;}
+.mc-cell-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;color:var(--text-muted);}
+.mc-cell ul{font-size:12px;color:var(--text-muted);font-weight:400;line-height:1.75;padding-left:13px;}
+.mc-cell ul li{margin-bottom:1px;}
+
+/* footer pill row */
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.pill{padding:5px 11px;border-radius:14px;font-size:11.5px;font-weight:500;border:1px solid var(--border-med);color:var(--text-muted);background:#fff;}
+.pill.red{background:rgba(227,0,44,.07);border-color:rgba(227,0,44,.25);color:var(--red);}
+.pill.purple{background:rgba(128,79,145,.07);border-color:rgba(128,79,145,.25);color:var(--purple);}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--surface);}
+::-webkit-scrollbar-thumb{background:var(--border-med);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="c-icon">C</div>
+    <div>
+      <div class="logo-brand">Citadele</div>
+      <div class="logo-sub">Treasury · AI Workshop</div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span>Progress</span><span id="prog-pct">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="nav-sec">
+    <div class="nav-sec-label">Open</div>
+    <div class="nav-item active" data-slide="0" onclick="goTo(0)"><span class="nav-num">00</span> Welcome &amp; Goals<span class="nav-chk" id="chk-0"></span></div>
+  </div>
+
+  <div class="nav-sec">
+    <div class="nav-sec-label">01 — AI fundamentals</div>
+    <div class="nav-item" data-slide="1" onclick="goTo(1)"><span class="nav-num">1.1</span> AI → ML → DL → LLMs<span class="nav-chk" id="chk-1"></span></div>
+    <div class="nav-item" data-slide="2" onclick="goTo(2)"><span class="nav-num">1.2</span> What are tokens?<span class="nav-chk" id="chk-2"></span></div>
+    <div class="nav-item" data-slide="3" onclick="goTo(3)"><span class="nav-num">1.3</span> Inside a prompt flow<span class="nav-chk" id="chk-3"></span></div>
+  </div>
+
+  <div class="nav-sec">
+    <div class="nav-sec-label">02 — Tools &amp; Security</div>
+    <div class="nav-item" data-slide="4" onclick="goTo(4)"><span class="nav-num">2.1</span> Tools, data &amp; security<span class="nav-chk" id="chk-4"></span></div>
+    <div class="nav-item" data-slide="5" onclick="goTo(5)"><span class="nav-num">2.2</span> Which model for whom<span class="nav-chk" id="chk-5"></span></div>
+  </div>
+
+  <div class="nav-sec">
+    <div class="nav-sec-label">03 — Reliable answers</div>
+    <div class="nav-item" data-slide="6" onclick="goTo(6)"><span class="nav-num">3.1</span> Why AI hallucinates<span class="nav-chk" id="chk-6"></span></div>
+    <div class="nav-item" data-slide="7" onclick="goTo(7)"><span class="nav-num">3.2</span> Treasury prompt template<span class="nav-chk" id="chk-7"></span></div>
+    <div class="nav-item" data-slide="8" onclick="goTo(8)"><span class="nav-num">3.3</span> Hands-on #1 — Minutes<span class="nav-chk" id="chk-8"></span></div>
+  </div>
+
+  <div class="nav-sec">
+    <div class="nav-sec-label">04 — Practice</div>
+    <div class="nav-item" data-slide="9" onclick="goTo(9)"><span class="nav-num">4.1</span> Hands-on #2 — Extraction<span class="nav-chk" id="chk-9"></span></div>
+    <div class="nav-item" data-slide="10" onclick="goTo(10)"><span class="nav-num">4.2</span> Hands-on #3 — Briefing<span class="nav-chk" id="chk-10"></span></div>
+    <div class="nav-item" data-slide="11" onclick="goTo(11)"><span class="nav-num">4.3</span> Hands-on #4 — Validation<span class="nav-chk" id="chk-11"></span></div>
+  </div>
+
+  <div class="nav-sec">
+    <div class="nav-sec-label">05 — Close</div>
+    <div class="nav-item" data-slide="12" onclick="goTo(12)"><span class="nav-num">5.1</span> Three things for Monday<span class="nav-chk" id="chk-12"></span></div>
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main class="main">
+  <div class="topbar">
+    <div class="crumb" id="crumb">Module: <span>Welcome &amp; Goals</span></div>
+    <div class="topbar-btns">
+      <button class="btn btn-ghost" onclick="prev()">← Prev</button>
+      <button class="btn btn-primary" onclick="next()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 0: WELCOME ══ -->
+  <div class="slide active" id="slide-0">
+    <div class="stag">Welcome</div>
+    <h2>Applied AI<br><em>for Treasury</em></h2>
+    <p class="subtitle">One hour. Six questions you actually asked. Four hands-on tasks with copy-ready prompts. The goal isn't to make you AI experts — it's to give you a few reliable habits so AI starts saving you time, safely.</p>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-val">60</div><div class="stat-lbl">minutes</div></div>
+      <div class="stat-card"><div class="stat-val">5</div><div class="stat-lbl">sections</div></div>
+      <div class="stat-card"><div class="stat-val">4</div><div class="stat-lbl">hands-on tasks</div></div>
+      <div class="stat-card"><div class="stat-val">~10</div><div class="stat-lbl">copy-ready prompts</div></div>
+    </div>
+
+    <div class="sh">Today's agenda</div>
+    <div class="agenda-list">
+      <div class="agenda-item cur"><div class="agenda-time">3 min</div><div><div class="agenda-title">Welcome &amp; Goals</div><div class="agenda-desc">Why this matters for Treasury and what you'll leave with</div></div></div>
+      <div class="agenda-item" onclick="goTo(1)"><div class="agenda-time">10 min</div><div><div class="agenda-title">01 — AI fundamentals</div><div class="agenda-desc">What AI actually is, how it works, why prompts matter</div></div></div>
+      <div class="agenda-item" onclick="goTo(4)"><div class="agenda-time">10 min</div><div><div class="agenda-title">02 — Tools &amp; Security</div><div class="agenda-desc">What you have, what to use for what data, where it sits</div></div></div>
+      <div class="agenda-item" onclick="goTo(6)"><div class="agenda-time">15 min</div><div><div class="agenda-title">03 — Reliable answers</div><div class="agenda-desc">Hallucinations, the Treasury prompt template + Hands-on #1</div></div></div>
+      <div class="agenda-item" onclick="goTo(9)"><div class="agenda-time">17 min</div><div><div class="agenda-title">04 — Practice (3 more exercises)</div><div class="agenda-desc">Extraction, team briefing, validation against source</div></div></div>
+      <div class="agenda-item" onclick="goTo(12)"><div class="agenda-time">5 min</div><div><div class="agenda-title">05 — Three things for Monday</div><div class="agenda-desc">A small commitment from each of us</div></div></div>
+    </div>
+
+    <div class="info-box"><strong>Coaching stance.</strong> AI is already useful for Treasury. The biggest wins won't come from random prompting — they'll come from a few standard, safe, repeatable workflows: approved data sources, good prompts, validation rules, human review. AI is your analyst assistant, not your decision-maker.</div>
+  </div>
+
+  <!-- ══ SLIDE 1: AI → ML → DL → LLMs ══ -->
+  <div class="slide" id="slide-1">
+    <div class="stag">01 — AI fundamentals</div>
+    <h2>AI → ML → DL →<br><em>LLMs</em></h2>
+    <p class="subtitle">You've heard these terms. Here's what they actually mean — with banking examples so you can explain them to anyone in your team.</p>
+
+    <!-- Layer 1: AI -->
+    <div style="border:2px solid var(--red);border-radius:10px;overflow:hidden;margin-bottom:10px;">
+      <div style="background:#FFF0F2;padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(227,0,44,.15);">
+        <div style="width:34px;height:34px;border-radius:8px;background:rgba(227,0,44,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3002C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:.1em;text-transform:uppercase;">Artificial Intelligence — AI</div>
+          <div style="font-size:13px;font-weight:500;color:var(--dark);margin-top:2px;">Any system that mimics human intelligence to perform tasks</div>
+        </div>
+        <div style="margin-left:auto;font-size:10px;font-weight:700;color:var(--red);background:rgba(227,0,44,.1);padding:3px 10px;border-radius:2px;letter-spacing:.06em;white-space:nowrap;">BROADEST CATEGORY</div>
+      </div>
+      <div style="padding:12px 18px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">How it works</div>
+          <p style="font-size:12.5px;color:var(--text-muted);line-height:1.55;">Can use rules, decision trees, or learned patterns. Earliest AI was hand-coded: "IF balance &lt; 0 THEN flag overdraft."</p>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">Banking examples</div>
+          <ul style="font-size:12.5px;color:var(--text-muted);line-height:1.7;padding-left:14px;">
+            <li>Rule-based limit checks</li>
+            <li>Overdraft alert systems</li>
+            <li>SWIFT routing logic</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 2: ML -->
+    <div style="border:2px solid var(--purple);border-radius:10px;overflow:hidden;margin-bottom:10px;margin-left:24px;">
+      <div style="background:rgba(128,79,145,.07);padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(128,79,145,.15);">
+        <div style="width:34px;height:34px;border-radius:8px;background:rgba(128,79,145,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#804F91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;">Machine Learning — ML</div>
+          <div style="font-size:13px;font-weight:500;color:var(--dark);margin-top:2px;">Systems that <em>learn patterns from data</em> — no hand-written rules</div>
+        </div>
+        <div style="margin-left:auto;font-size:10px;font-weight:700;color:var(--purple);background:rgba(128,79,145,.1);padding:3px 10px;border-radius:2px;letter-spacing:.06em;white-space:nowrap;">SUBSET OF AI</div>
+      </div>
+      <div style="padding:12px 18px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">How it works</div>
+          <p style="font-size:12.5px;color:var(--text-muted);line-height:1.55;">Feed it thousands of labelled examples. It finds statistical patterns and predicts on new data. More data = better predictions.</p>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--purple);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">Banking examples</div>
+          <ul style="font-size:12.5px;color:var(--text-muted);line-height:1.7;padding-left:14px;">
+            <li>Credit scoring (predict default risk)</li>
+            <li>Fraud / AML transaction flagging</li>
+            <li>Liquidity forecasting models</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 3: DL -->
+    <div style="border:2px solid var(--dark);border-radius:10px;overflow:hidden;margin-bottom:10px;margin-left:48px;">
+      <div style="background:rgba(37,31,48,.05);padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(37,31,48,.12);">
+        <div style="width:34px;height:34px;border-radius:8px;background:rgba(37,31,48,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#251F30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--dark);letter-spacing:.1em;text-transform:uppercase;">Deep Learning — DL</div>
+          <div style="font-size:13px;font-weight:500;color:var(--dark);margin-top:2px;">ML using <em>layered neural networks</em> — handles images, audio, complex data</div>
+        </div>
+        <div style="margin-left:auto;font-size:10px;font-weight:700;color:var(--dark);background:rgba(37,31,48,.08);padding:3px 10px;border-radius:2px;letter-spacing:.06em;white-space:nowrap;">SUBSET OF ML</div>
+      </div>
+      <div style="padding:12px 18px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">How it works</div>
+          <p style="font-size:12.5px;color:var(--text-muted);line-height:1.55;">Many stacked "layers" of artificial neurons. Each layer learns more abstract features — pixels → edges → shapes → faces.</p>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--dark);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">Banking examples</div>
+          <ul style="font-size:12.5px;color:var(--text-muted);line-height:1.7;padding-left:14px;">
+            <li>KYC document &amp; passport verification</li>
+            <li>Voice biometric authentication</li>
+            <li>OCR on scanned annual reports</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 4: LLMs -->
+    <div style="border:2px solid var(--grey);border-radius:10px;overflow:hidden;margin-bottom:14px;margin-left:72px;">
+      <div style="background:rgba(103,95,107,.06);padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(103,95,107,.15);">
+        <div style="width:34px;height:34px;border-radius:8px;background:rgba(103,95,107,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#675F6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--grey);letter-spacing:.1em;text-transform:uppercase;">Large Language Models — LLMs</div>
+          <div style="font-size:13px;font-weight:500;color:var(--dark);margin-top:2px;">Deep learning trained on text — <em>understands and generates language</em></div>
+        </div>
+        <div style="margin-left:auto;font-size:10px;font-weight:700;color:var(--grey);background:rgba(103,95,107,.1);padding:3px 10px;border-radius:2px;letter-spacing:.06em;white-space:nowrap;">SUBSET OF DL</div>
+      </div>
+      <div style="padding:12px 18px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">How it works</div>
+          <p style="font-size:12.5px;color:var(--text-muted);line-height:1.55;">Trained on billions of text examples to predict the next word. From this simple task — at massive scale — emerges the ability to write, reason, translate, and converse.</p>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;color:var(--grey);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">What you use today</div>
+          <ul style="font-size:12.5px;color:var(--text-muted);line-height:1.7;padding-left:14px;">
+            <li>ChatGPT (OpenAI)</li>
+            <li>Claude (Anthropic)</li>
+            <li>Copilot (Microsoft)</li>
+            <li>Citadele AI Chat (uses several)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box"><strong>Key takeaway.</strong> Fraud detection, credit scoring, voice recognition, and ChatGPT are all "AI" — but very different things. When you use Citadele AI or Copilot at work, you're using an LLM: the layer specifically built to understand and generate language. That's why how you phrase your question actually matters.</div>
+  </div>
+
+  <!-- ══ SLIDE 2: TOKENS ══ -->
+  <div class="slide" id="slide-2">
+    <div class="stag">01 — AI fundamentals</div>
+    <h2>What are<br><em>tokens?</em></h2>
+    <p class="subtitle">Before the AI reads your message, it breaks it into tiny pieces called <strong style="color:var(--dark)">tokens</strong>. Knowing this explains a few quirks you'll notice in everyday use.</p>
+
+    <div style="background:#FFF8F9;border:1px solid rgba(227,0,44,.2);border-left:4px solid var(--red);border-radius:6px;padding:16px 20px;margin-bottom:20px;">
+      <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">In one sentence</div>
+      <p style="font-size:14px;color:var(--dark);line-height:1.6;">A <strong>token</strong> is the smallest unit of text an LLM processes — roughly <strong>¾ of a word</strong>. Could be a whole word, a syllable, or a punctuation mark. The model never sees your raw text — it sees a sequence of token numbers.</p>
+    </div>
+
+    <div class="sh">How your text gets split</div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+      <!-- Example 1: simple sentence -->
+      <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:13px 16px;">
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em;">Simple English sentence</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Input: <span style="color:var(--dark);font-weight:500;">"The bank approved the loan."</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span style="background:rgba(227,0,44,.10);color:var(--red);border:1px solid rgba(227,0,44,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">The</span>
+          <span style="background:rgba(128,79,145,.10);color:var(--purple);border:1px solid rgba(128,79,145,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">bank</span>
+          <span style="background:rgba(37,31,48,.07);color:var(--dark);border:1px solid rgba(37,31,48,.15);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">approved</span>
+          <span style="background:rgba(227,0,44,.10);color:var(--red);border:1px solid rgba(227,0,44,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">the</span>
+          <span style="background:rgba(128,79,145,.10);color:var(--purple);border:1px solid rgba(128,79,145,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">loan</span>
+          <span style="background:rgba(103,95,107,.08);color:var(--grey);border:1px solid rgba(103,95,107,.2);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">.</span>
+        </div>
+        <div style="margin-top:8px;font-size:11.5px;color:var(--text-muted);">6 tokens — common English words = 1 token each.</div>
+      </div>
+
+      <!-- Example 2: long word splits -->
+      <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:13px 16px;">
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em;">Long / technical word — splits into pieces</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Input: <span style="color:var(--dark);font-weight:500;">"creditworthiness"</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span style="background:rgba(227,0,44,.10);color:var(--red);border:1px solid rgba(227,0,44,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">cred</span>
+          <span style="background:rgba(128,79,145,.10);color:var(--purple);border:1px solid rgba(128,79,145,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">it</span>
+          <span style="background:rgba(37,31,48,.07);color:var(--dark);border:1px solid rgba(37,31,48,.15);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">worth</span>
+          <span style="background:rgba(227,0,44,.10);color:var(--red);border:1px solid rgba(227,0,44,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">iness</span>
+        </div>
+        <div style="margin-top:8px;font-size:11.5px;color:var(--text-muted);">1 word → 4 tokens. Rare or long words cost more.</div>
+      </div>
+
+      <!-- Example 3: Latvian -->
+      <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:13px 16px;">
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em;">Non-English text — typically more tokens</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Input: <span style="color:var(--dark);font-weight:500;">"aizdevuma pieteikums"</span> — loan application in Latvian</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span style="background:rgba(227,0,44,.10);color:var(--red);border:1px solid rgba(227,0,44,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">aiz</span>
+          <span style="background:rgba(128,79,145,.10);color:var(--purple);border:1px solid rgba(128,79,145,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">dev</span>
+          <span style="background:rgba(37,31,48,.07);color:var(--dark);border:1px solid rgba(37,31,48,.15);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">uma</span>
+          <span style="background:rgba(103,95,107,.08);color:var(--grey);border:1px solid rgba(103,95,107,.2);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">pi</span>
+          <span style="background:rgba(227,0,44,.10);color:var(--red);border:1px solid rgba(227,0,44,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">etek</span>
+          <span style="background:rgba(128,79,145,.10);color:var(--purple);border:1px solid rgba(128,79,145,.25);font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px;">ums</span>
+        </div>
+        <div style="margin-top:8px;font-size:11.5px;color:var(--text-muted);">2 words → ~6 tokens. LLMs were trained mostly on English; other languages cost more for the same meaning.</div>
+      </div>
+    </div>
+
+    <div class="sh">Why it matters in practice</div>
+    <div class="grid2">
+      <div class="card purple">
+        <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div>
+        <h3>Context window = token limit</h3>
+        <p>Every model has a max token capacity for one conversation. GPT-5 ≈ 128k tokens. Claude ≈ 200k tokens. Past that limit, the model starts forgetting the start of the chat.</p>
+      </div>
+      <div class="card purple">
+        <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Specific = cheaper &amp; better</h3>
+        <p>"Summarise in 3 bullet points" gives a faster, sharper response than "give me a comprehensive overview". You're spending fewer tokens on padding, more on signal.</p>
+      </div>
+    </div>
+
+    <div class="tip-box"><strong>Practical takeaway.</strong> You'll never need to count tokens. But knowing they exist explains: long prompts can slow responses; Latvian / Russian text costs more tokens than English; and being specific consistently produces better answers than being vague.</div>
+  </div>
+
+  <!-- ══ SLIDE 3: INSIDE A PROMPT FLOW ══ -->
+  <div class="slide" id="slide-3">
+    <div class="stag">01 — AI fundamentals</div>
+    <h2>Inside a<br><em>prompt flow</em></h2>
+    <p class="subtitle">What actually happens when you send a message? Three steps. Understanding them explains why "the AI is making things up" — and how to stop it.</p>
+
+    <!-- Neural-net diagram showing the layers + wires -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px 20px 18px;margin-bottom:14px;">
+      <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:880px;display:block;margin:0 auto;">
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#C8C4CC"/></marker>
+          <marker id="arr-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#E3002C"/></marker>
+        </defs>
+
+        <!-- Column labels -->
+        <text x="72" y="18" text-anchor="middle" font-family="Roboto,sans-serif" font-size="10" font-weight="700" fill="#675F6B" letter-spacing="1">INPUT</text>
+        <text x="228" y="18" text-anchor="middle" font-family="Roboto,sans-serif" font-size="10" font-weight="700" fill="#675F6B" letter-spacing="1">TOKENISE</text>
+        <text x="384" y="18" text-anchor="middle" font-family="Roboto,sans-serif" font-size="10" font-weight="700" fill="#675F6B" letter-spacing="1">EMBED &amp; ENCODE</text>
+        <text x="540" y="18" text-anchor="middle" font-family="Roboto,sans-serif" font-size="10" font-weight="700" fill="#675F6B" letter-spacing="1">DECODE</text>
+        <text x="696" y="18" text-anchor="middle" font-family="Roboto,sans-serif" font-size="10" font-weight="700" fill="#675F6B" letter-spacing="1">OUTPUT</text>
+
+        <!-- INPUT nodes -->
+        <circle cx="72" cy="60"  r="14" fill="#251F30"/>
+        <circle cx="72" cy="100" r="14" fill="#251F30"/>
+        <circle cx="72" cy="140" r="14" fill="#251F30"/>
+        <circle cx="72" cy="180" r="14" fill="#251F30"/>
+        <circle cx="72" cy="220" r="14" fill="#251F30"/>
+
+        <!-- TOKENISE nodes -->
+        <circle cx="192" cy="75"  r="12" fill="#804F91"/>
+        <circle cx="192" cy="115" r="12" fill="#804F91"/>
+        <circle cx="192" cy="155" r="12" fill="#804F91"/>
+        <circle cx="192" cy="195" r="12" fill="#804F91"/>
+
+        <!-- EMBED layers -->
+        <circle cx="312" cy="90"  r="12" fill="#804F91" opacity=".75"/>
+        <circle cx="312" cy="130" r="12" fill="#804F91" opacity=".75"/>
+        <circle cx="312" cy="170" r="12" fill="#804F91" opacity=".75"/>
+        <circle cx="384" cy="110" r="14" fill="#804F91" opacity=".55"/>
+        <circle cx="384" cy="150" r="14" fill="#804F91" opacity=".55"/>
+        <circle cx="456" cy="90"  r="12" fill="#804F91" opacity=".75"/>
+        <circle cx="456" cy="130" r="12" fill="#804F91" opacity=".75"/>
+        <circle cx="456" cy="170" r="12" fill="#804F91" opacity=".75"/>
+
+        <!-- DECODE nodes -->
+        <circle cx="576" cy="75"  r="12" fill="#E3002C" opacity=".8"/>
+        <circle cx="576" cy="115" r="12" fill="#E3002C" opacity=".8"/>
+        <circle cx="576" cy="155" r="12" fill="#E3002C" opacity=".8"/>
+        <circle cx="576" cy="195" r="12" fill="#E3002C" opacity=".8"/>
+
+        <!-- OUTPUT nodes -->
+        <circle cx="696" cy="75"  r="14" fill="#E3002C"/>
+        <circle cx="696" cy="115" r="14" fill="#E3002C"/>
+        <circle cx="696" cy="155" r="14" fill="#E3002C"/>
+        <circle cx="696" cy="195" r="14" fill="#E3002C"/>
+        <circle cx="696" cy="235" r="14" fill="#E3002C"/>
+
+        <!-- input → tokenise wires -->
+        <g stroke="#C8C4CC" stroke-width=".8" opacity=".4">
+          <line x1="86" y1="60"  x2="180" y2="75"/><line x1="86" y1="60"  x2="180" y2="115"/>
+          <line x1="86" y1="100" x2="180" y2="75"/><line x1="86" y1="100" x2="180" y2="115"/><line x1="86" y1="100" x2="180" y2="155"/>
+          <line x1="86" y1="140" x2="180" y2="115"/><line x1="86" y1="140" x2="180" y2="155"/><line x1="86" y1="140" x2="180" y2="195"/>
+          <line x1="86" y1="180" x2="180" y2="155"/><line x1="86" y1="180" x2="180" y2="195"/>
+          <line x1="86" y1="220" x2="180" y2="195"/>
+        </g>
+        <!-- tokenise → embed1 -->
+        <g stroke="#C8C4CC" stroke-width=".8" opacity=".4">
+          <line x1="204" y1="75"  x2="300" y2="90"/><line x1="204" y1="75"  x2="300" y2="130"/>
+          <line x1="204" y1="115" x2="300" y2="90"/><line x1="204" y1="115" x2="300" y2="130"/><line x1="204" y1="115" x2="300" y2="170"/>
+          <line x1="204" y1="155" x2="300" y2="130"/><line x1="204" y1="155" x2="300" y2="170"/>
+          <line x1="204" y1="195" x2="300" y2="170"/>
+        </g>
+        <!-- embed1 → embed2 -->
+        <g stroke="#C8C4CC" stroke-width=".8" opacity=".35">
+          <line x1="324" y1="90"  x2="370" y2="110"/><line x1="324" y1="90"  x2="370" y2="150"/>
+          <line x1="324" y1="130" x2="370" y2="110"/><line x1="324" y1="130" x2="370" y2="150"/>
+          <line x1="324" y1="170" x2="370" y2="150"/>
+        </g>
+        <!-- embed2 → embed3 -->
+        <g stroke="#C8C4CC" stroke-width=".8" opacity=".35">
+          <line x1="398" y1="110" x2="444" y2="90"/><line x1="398" y1="110" x2="444" y2="130"/>
+          <line x1="398" y1="150" x2="444" y2="130"/><line x1="398" y1="150" x2="444" y2="170"/>
+        </g>
+        <!-- embed3 → decode -->
+        <g stroke="#C8C4CC" stroke-width=".8" opacity=".4">
+          <line x1="468" y1="90"  x2="564" y2="75"/><line x1="468" y1="90"  x2="564" y2="115"/>
+          <line x1="468" y1="130" x2="564" y2="75"/><line x1="468" y1="130" x2="564" y2="115"/><line x1="468" y1="130" x2="564" y2="155"/>
+          <line x1="468" y1="170" x2="564" y2="115"/><line x1="468" y1="170" x2="564" y2="155"/><line x1="468" y1="170" x2="564" y2="195"/>
+        </g>
+        <!-- decode → output -->
+        <g stroke="#E3002C" stroke-width=".9" opacity=".35">
+          <line x1="588" y1="75"  x2="682" y2="75"/><line x1="588" y1="75"  x2="682" y2="115"/>
+          <line x1="588" y1="115" x2="682" y2="115"/><line x1="588" y1="115" x2="682" y2="155"/>
+          <line x1="588" y1="155" x2="682" y2="155"/><line x1="588" y1="155" x2="682" y2="195"/>
+          <line x1="588" y1="195" x2="682" y2="195"/><line x1="588" y1="195" x2="682" y2="235"/>
+        </g>
+
+        <!-- Input node character labels -->
+        <text x="72" y="64"  text-anchor="middle" font-family="Roboto,sans-serif" font-size="8" fill="white" font-weight="700">T</text>
+        <text x="72" y="104" text-anchor="middle" font-family="Roboto,sans-serif" font-size="8" fill="white" font-weight="700">h</text>
+        <text x="72" y="144" text-anchor="middle" font-family="Roboto,sans-serif" font-size="8" fill="white" font-weight="700">e</text>
+        <text x="72" y="184" text-anchor="middle" font-family="Roboto,sans-serif" font-size="8" fill="white" font-weight="700">b</text>
+        <text x="72" y="224" text-anchor="middle" font-family="Roboto,sans-serif" font-size="8" fill="white" font-weight="700">…</text>
+
+        <!-- Side label -->
+        <text x="12" y="140" text-anchor="middle" font-family="Roboto,sans-serif" font-size="9" fill="#675F6B" font-weight="500" transform="rotate(-90,12,140)">"The bank…"</text>
+
+        <!-- Output probability bars with word labels -->
+        <text x="716" y="60" font-family="Roboto,sans-serif" font-size="11" fill="#251F30" font-weight="700">approved</text>
+        <rect x="716" y="64"  width="60" height="8" rx="2" fill="#E3002C" opacity=".9"/>
+        <text x="782" y="71" font-family="Roboto,sans-serif" font-size="10" fill="#E3002C" font-weight="700">0.71</text>
+
+        <text x="716" y="100" font-family="Roboto,sans-serif" font-size="11" fill="#251F30" font-weight="500">rejected</text>
+        <rect x="716" y="104" width="36" height="8" rx="2" fill="#804F91" opacity=".7"/>
+        <text x="758" y="111" font-family="Roboto,sans-serif" font-size="10" fill="#804F91" font-weight="700">0.15</text>
+
+        <text x="716" y="140" font-family="Roboto,sans-serif" font-size="11" fill="#251F30" font-weight="500">reviewed</text>
+        <rect x="716" y="144" width="20" height="8" rx="2" fill="#675F6B" opacity=".6"/>
+        <text x="742" y="151" font-family="Roboto,sans-serif" font-size="10" fill="#675F6B" font-weight="700">0.08</text>
+
+        <text x="716" y="180" font-family="Roboto,sans-serif" font-size="11" fill="#675F6B" font-weight="400">submitted</text>
+        <rect x="716" y="184" width="11" height="8" rx="2" fill="#675F6B" opacity=".4"/>
+        <text x="733" y="191" font-family="Roboto,sans-serif" font-size="10" fill="#675F6B">0.04</text>
+
+        <text x="716" y="220" font-family="Roboto,sans-serif" font-size="11" fill="#675F6B" font-weight="400">other…</text>
+        <rect x="716" y="224" width="6"  height="8" rx="2" fill="#675F6B" opacity=".3"/>
+        <text x="728" y="231" font-family="Roboto,sans-serif" font-size="10" fill="#675F6B">0.02</text>
+      </svg>
+
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:11.5px;color:var(--text-muted);">
+        <span><strong style="color:var(--dark);">①&nbsp;Input → Tokens.</strong> Your text is split into tokens; each token becomes a number.</span>
+        <span style="color:var(--border-med);">·</span>
+        <span><strong style="color:var(--dark);">②&nbsp;Embed &amp; Encode.</strong> Tokens flow through layers of artificial neurons that capture meaning &amp; context.</span>
+        <span style="color:var(--border-med);">·</span>
+        <span><strong style="color:var(--dark);">③&nbsp;Decode → Probability.</strong> The model outputs a probability for every possible next token, picks one, and repeats.</span>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-top:14px;"><strong>The key insight.</strong> AI doesn't "know" things. It calculates probabilities. Every word it writes is the most-likely-next-word given everything before it. That's why prompt phrasing changes the answer — you're shifting which words are "most likely" next.</div>
+
+    <div class="sh">Probabilities at work — same start, different prompts</div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:5px;padding:11px 14px;">
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:7px;">After: <span style="color:var(--dark);">"The client&apos;s loan application was…"</span></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <span style="background:rgba(227,0,44,.12);color:var(--red);font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;">approved <span style="opacity:.7">0.38</span></span>
+          <span style="background:rgba(128,79,145,.12);color:var(--purple);font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;">rejected <span style="opacity:.7">0.24</span></span>
+          <span style="background:rgba(103,95,107,.12);color:var(--grey);font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;">reviewed <span style="opacity:.7">0.17</span></span>
+          <span style="background:rgba(37,31,48,.07);color:var(--dark);font-size:12px;padding:4px 10px;border-radius:3px;">submitted <span style="opacity:.6">0.11</span></span>
+          <span style="background:rgba(37,31,48,.04);color:var(--text-muted);font-size:12px;padding:4px 10px;border-radius:3px;">other <span style="opacity:.6">0.10</span></span>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:5px;padding:11px 14px;">
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:7px;">After: <span style="color:var(--dark);">"Summarise the following in three…"</span></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <span style="background:rgba(227,0,44,.12);color:var(--red);font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;">bullet points <span style="opacity:.7">0.61</span></span>
+          <span style="background:rgba(128,79,145,.12);color:var(--purple);font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;">sentences <span style="opacity:.7">0.22</span></span>
+          <span style="background:rgba(103,95,107,.12);color:var(--grey);font-size:12px;padding:4px 10px;border-radius:3px;">paragraphs <span style="opacity:.7">0.10</span></span>
+          <span style="background:rgba(37,31,48,.04);color:var(--text-muted);font-size:12px;padding:4px 10px;border-radius:3px;">other <span style="opacity:.6">0.07</span></span>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:5px;padding:11px 14px;">
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:7px;">After: <span style="color:var(--dark);">"Act as a senior Treasury…"</span></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <span style="background:rgba(227,0,44,.12);color:var(--red);font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;">analyst <span style="opacity:.7">0.71</span></span>
+          <span style="background:rgba(128,79,145,.12);color:var(--purple);font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;">manager <span style="opacity:.7">0.15</span></span>
+          <span style="background:rgba(103,95,107,.12);color:var(--grey);font-size:12px;padding:4px 10px;border-radius:3px;">officer <span style="opacity:.7">0.08</span></span>
+          <span style="background:rgba(37,31,48,.04);color:var(--text-muted);font-size:12px;padding:4px 10px;border-radius:3px;">other <span style="opacity:.6">0.06</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box"><strong>Why this matters.</strong> The more specific your prompt, the less the AI has to guess. Vague prompts → vague answers. Clear prompts → useful ones. We'll turn this insight into a prompt template in section 03.</div>
+  </div>
+
+  <!-- ══ SLIDE 4: TOOLS & SECURITY (MERGED) ══ -->
+  <div class="slide" id="slide-4">
+    <div class="stag">02 — Tools &amp; Security</div>
+    <h2>Tools, data &amp;<br><em>where things sit</em></h2>
+    <p class="subtitle">Three tools you can use today. One golden rule. One reference matrix. The rest is detail.</p>
+
+    <!-- The one rule -->
+    <div style="background:#FFF8F9;border:1px solid rgba(227,0,44,.18);border-left:4px solid var(--red);border-radius:6px;padding:14px 18px;margin-bottom:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:6px;letter-spacing:.02em;">The one policy rule you need to know</div>
+      <p style="font-size:13px;color:var(--text-muted);font-weight:400;line-height:1.65;margin-bottom:6px;"><strong style="color:var(--dark);">Citadele AI &amp; M365 Copilot</strong> are safe for work data — client data, internal documents, financial figures stay inside Citadele systems.</p>
+      <p style="font-size:13px;color:var(--text-muted);font-weight:400;line-height:1.65;"><strong style="color:var(--red);">Public ChatGPT, Claude.ai, Gemini (free)</strong> must NEVER receive internal or client data.</p>
+    </div>
+
+    <!-- Three tool cards -->
+    <div class="grid3" style="margin-bottom:14px;">
+      <!-- Citadele AI -->
+      <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+        <div style="background:#FFF0F2;border-bottom:1px solid rgba(227,0,44,.15);padding:12px 14px;display:flex;align-items:center;gap:10px;">
+          <div style="width:32px;height:32px;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff;flex-shrink:0;">C</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--dark);">Citadele AI</div>
+            <div style="font-size:10.5px;color:var(--red);font-weight:500;">genai.app.citadele.lv/chat</div>
+          </div>
+        </div>
+        <div style="padding:11px 14px;background:#fff;">
+          <div class="pill-row" style="margin-top:0;"><span class="pill red">Internal · Approved</span></div>
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.5;margin:7px 0 0;">Citadele-secured chat with several models. Safe for all work data.</p>
+        </div>
+      </div>
+
+      <!-- Copilot -->
+      <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+        <div style="background:rgba(0,120,212,.06);border-bottom:1px solid rgba(0,120,212,.15);padding:12px 14px;display:flex;align-items:center;gap:10px;">
+          <div style="width:32px;height:32px;background:linear-gradient(135deg,#0078D4,#00BCF2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex-shrink:0;">✦</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--dark);">M365 Copilot</div>
+            <div style="font-size:10.5px;color:#0078D4;font-weight:500;">Free + paid licence</div>
+          </div>
+        </div>
+        <div style="padding:11px 14px;background:#fff;">
+          <div class="pill-row" style="margin-top:0;"><span class="pill red">Internal · Approved</span></div>
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.5;margin:7px 0 0;">AI in Word, Excel, PowerPoint, Outlook, Teams. Respects your M365 permissions.</p>
+        </div>
+      </div>
+
+      <!-- Claude -->
+      <div style="border:1px solid #F4D7B0;border-radius:8px;overflow:hidden;">
+        <div style="background:#FFF7EE;border-bottom:1px solid #F4D7B0;padding:12px 14px;display:flex;align-items:center;gap:10px;">
+          <div style="width:32px;height:32px;background:#CC7C4A;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;">A</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--dark);">Claude (Anthropic)</div>
+            <div style="font-size:10.5px;color:#C77A1B;font-weight:500;">Early adopters · mindful</div>
+          </div>
+        </div>
+        <div style="padding:11px 14px;background:#fff;">
+          <div class="pill-row" style="margin-top:0;"><span class="pill" style="background:#FFF7EE;border-color:#F4D7B0;color:#C77A1B;">Risk assessment open</span></div>
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.5;margin:7px 0 0;">Strong on long docs &amp; code. Use mindfully until the bank's review closes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick reference matrix -->
+    <div class="sh">Quick reference — what to use where</div>
+    <table class="t">
+      <thead>
+        <tr>
+          <th>Task / data type</th>
+          <th style="text-align:center;">Citadele AI</th>
+          <th style="text-align:center;">M365 Copilot</th>
+          <th style="text-align:center;">Claude (early)</th>
+          <th style="text-align:center;">Public ChatGPT etc.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Client / counterparty data, financial figures</td><td style="text-align:center;" class="ok">✓ Safe</td><td style="text-align:center;" class="ok">✓ Safe</td><td style="text-align:center;" class="care">After risk assessment</td><td style="text-align:center;" class="nok">✗ Never</td></tr>
+        <tr><td>Internal documents, meeting drafts, methodology</td><td style="text-align:center;" class="ok">✓ Safe</td><td style="text-align:center;" class="ok">✓ Safe</td><td style="text-align:center;" class="care">Mindful</td><td style="text-align:center;" class="nok">✗ Never</td></tr>
+        <tr><td>Public annual reports, regulation, market news</td><td style="text-align:center;" class="ok">✓ Safe</td><td style="text-align:center;" class="ok">✓ Safe</td><td style="text-align:center;" class="ok">✓ OK</td><td style="text-align:center;" class="ok">✓ OK</td></tr>
+        <tr><td>Generic SQL / Python (no real data), learning prompts</td><td style="text-align:center;" class="ok">✓ Safe</td><td style="text-align:center;" class="ok">✓ Safe</td><td style="text-align:center;" class="ok">✓ OK</td><td style="text-align:center;" class="ok">✓ OK</td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:11.5px;color:var(--text-dim);margin:6px 0 18px;"><strong style="color:var(--dark);">"Mindful"</strong> = OK for content that wouldn't be a problem if it leaked. <strong style="color:var(--dark);">"After risk assessment"</strong> = wait until the bank's Claude review closes the green light for client / counterparty data.</div>
+
+    <!-- Where data sits -->
+    <div class="sh">In plain language — where does your data go?</div>
+    <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:8px;"><strong style="color:var(--dark);">Citadele AI &amp; M365 Copilot.</strong> Stays inside Citadele. Anthropic / OpenAI / Microsoft don't see your prompts or files as part of their training. Copilot keeps a chat history visible to Citadele audit (Purview), the same way Outlook and Teams already are.</p>
+    <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:8px;"><strong style="color:var(--dark);">Claude (early adopter).</strong> Anthropic enterprise environment. Bank's risk assessment still open — for now treat as approved only for public / non-confidential material.</p>
+    <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:18px;"><strong style="color:var(--red);">Public ChatGPT / Claude.ai / Gemini (free).</strong> Outside Citadele. Provider keeps your prompts on their servers. Never paste internal or client data — there is no "small leak".</p>
+
+    <!-- Classification quadrant -->
+    <div class="sh">Sort your work — can you use AI?</div>
+    <div class="quad">
+      <div class="quad-cell ok">
+        <div class="quad-lbl">✓ Generally fine in approved tools</div>
+        <ul>
+          <li>Public annual report PDF</li>
+          <li>Public regulation text (CRR, MiFID, ECB SSM)</li>
+          <li>Generic SQL with no real data</li>
+          <li>Market commentary from public news</li>
+        </ul>
+      </div>
+      <div class="quad-cell care">
+        <div class="quad-lbl">~ Approved internal tool only</div>
+        <ul>
+          <li>Meeting drafts / internal liquidity forecast</li>
+          <li>Internal policies, methodology, procedures</li>
+          <li>SQL with internal table names (no client data)</li>
+          <li>Pricing committee notes</li>
+        </ul>
+      </div>
+      <div class="quad-cell review">
+        <div class="quad-lbl">! Manager / Compliance approval</div>
+        <ul>
+          <li>Counterparty confidential information</li>
+          <li>Customer / transaction data extracts</li>
+          <li>Licensed rating agency content</li>
+          <li>New automation / agent ideas</li>
+        </ul>
+      </div>
+      <div class="quad-cell no">
+        <div class="quad-lbl">✗ Don't use AI</div>
+        <ul>
+          <li>Client PII outside approved processes</li>
+          <li>Anything where the source licence forbids redistribution</li>
+          <li>Use cases under review (Claude with confidential data, today)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warn-box"><strong>Permissions matter as much as tools.</strong> Copilot only sees what you can already see in M365. If your X-drive permissions are too wide, Copilot will surface things you technically had access to but didn't realise. Tidy permissions = safer AI.</div>
+  </div>
+
+  <div class="slide" id="slide-5">
+    <div class="stag">02 — Tools &amp; Security</div>
+    <h2>Which model<br><em>for whom?</em></h2>
+    <p class="subtitle">Inside Citadele AI you'll see many model names. You don't need to memorise them. One default, three exceptions, and you're set.</p>
+
+    <!-- Default callout -->
+    <div style="background:#FFF8F9;border:1px solid rgba(227,0,44,.2);border-left:4px solid var(--red);border-radius:6px;padding:14px 18px;margin-bottom:22px;display:flex;align-items:center;gap:14px;">
+      <div style="width:36px;height:36px;border-radius:8px;background:rgba(227,0,44,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E3002C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.8 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>
+      </div>
+      <div><strong style="color:var(--dark);font-size:14px;">When in doubt: use Model Router.</strong> It picks a sensible model for each message. Switch manually only when one of the three exceptions below applies.</div>
+    </div>
+
+    <!-- Model groups -->
+    <div class="model-card">
+      <div class="mc-hdr">
+        <div class="mc-badge" style="background:#10A37F;">G</div>
+        <div class="mc-name">OpenAI GPT-5 family</div>
+        <div class="mc-tag">GPT-5, GPT-5 Thinking, etc.</div>
+        <span class="mc-status" style="background:rgba(14,138,79,.12);color:#0e8a4f;">Default workhorse</span>
+      </div>
+      <div class="mc-body">
+        <div class="mc-cell"><div class="mc-cell-lbl">Best for</div><ul><li>Meeting minutes drafts</li><li>Market commentary</li><li>Emails &amp; reports</li><li>Pricing committee notes</li></ul></div>
+        <div class="mc-cell"><div class="mc-cell-lbl">Use Thinking when</div><ul><li>Multi-step reasoning</li><li>Liquidity scenario logic</li><li>Regulation interpretation</li></ul></div>
+        <div class="mc-cell"><div class="mc-cell-lbl">Try this</div><ul><li>"Draft minutes from this meeting transcript"</li><li>"Summarise this rating note"</li></ul></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="mc-hdr">
+        <div class="mc-badge" style="background:#CC7C4A;">A</div>
+        <div class="mc-name">Anthropic Claude</div>
+        <div class="mc-tag">Sonnet · Opus · Haiku</div>
+        <span class="mc-status" style="background:#FFF7EE;color:#C77A1B;border:1px solid #F4D7B0;">Early adopters · use mindfully</span>
+      </div>
+      <div class="mc-body">
+        <div class="mc-cell"><div class="mc-cell-lbl">Best for</div><ul><li>Long annual reports</li><li>Regulation walk-through</li><li>SQL &amp; Python help</li><li>Excel formula debugging</li></ul></div>
+        <div class="mc-cell"><div class="mc-cell-lbl">Opus · Sonnet · Haiku</div><ul><li><strong style="color:var(--dark);">Opus</strong> — hardest analytical work</li><li><strong style="color:var(--dark);">Sonnet</strong> — best daily balance</li><li><strong style="color:var(--dark);">Haiku</strong> — fast, simple tasks</li></ul></div>
+        <div class="mc-cell"><div class="mc-cell-lbl">Try this</div><ul><li>"Walk me through this 80-page bond prospectus"</li><li>"Explain &amp; fix this SQL Anywhere query"</li></ul></div>
+      </div>
+    </div>
+
+    <div class="model-card">
+      <div class="mc-hdr">
+        <div class="mc-badge" style="background:#2563EB;">D</div>
+        <div class="mc-name">DeepSeek R1 / V3</div>
+        <div class="mc-tag">Step-by-step reasoning specialist</div>
+        <span class="mc-status" style="background:rgba(37,99,235,.10);color:#2563EB;">For deep reasoning</span>
+      </div>
+      <div class="mc-body">
+        <div class="mc-cell"><div class="mc-cell-lbl">Best for</div><ul><li>Liquidity scenario walk-throughs</li><li>Counterparty risk logic</li><li>Stress test reasoning</li></ul></div>
+        <div class="mc-cell"><div class="mc-cell-lbl">R1 vs V3</div><ul><li><strong style="color:var(--dark);">R1</strong> — shows its reasoning</li><li><strong style="color:var(--dark);">V3</strong> — faster general use</li></ul></div>
+        <div class="mc-cell"><div class="mc-cell-lbl">Try this</div><ul><li>"Stress test this funding plan step by step"</li><li>"Compare 3 liquidity scenarios"</li></ul></div>
+      </div>
+    </div>
+
+    <!-- Cheat sheet -->
+    <div class="sh">30-second cheat sheet</div>
+    <div class="grid2">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 16px;">
+        <div style="font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:4px;">✉️ Drafting (minutes, emails, market summaries)</div>
+        <div style="font-size:12px;color:var(--text-muted);">→ <strong>GPT-5</strong> via Model Router</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 16px;">
+        <div style="font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:4px;">📄 Long documents (annual reports, regulation)</div>
+        <div style="font-size:12px;color:var(--text-muted);">→ <strong>Claude Opus / Sonnet</strong> (mindful)</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 16px;">
+        <div style="font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:4px;">💻 SQL Anywhere / Python / Excel formulas</div>
+        <div style="font-size:12px;color:var(--text-muted);">→ <strong>Claude Sonnet</strong> or <strong>GPT-5 Thinking</strong></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 16px;">
+        <div style="font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:4px;">🔍 Deep reasoning, scenario analysis</div>
+        <div style="font-size:12px;color:var(--text-muted);">→ <strong>DeepSeek R1</strong> or <strong>GPT-5 Thinking</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide" id="slide-6">
+    <div class="stag">03 — Reliable answers</div>
+    <h2>Why AI <em>hallucinates</em><br>and how to stop it</h2>
+    <p class="subtitle">A hallucination is a confident-sounding wrong answer. For Treasury, this is the single biggest risk — a wrong number in meeting minutes or a credit memo is worse than no number at all. Five techniques below cut hallucinations dramatically.</p>
+
+    <div class="grid2">
+      <div class="card purple">
+        <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>1 · Ground in your sources</h3>
+        <p>Tell the model: <em>"Use only the text below. If something isn't there, say 'not found' — do not estimate."</em> This single line removes most invented numbers.</p>
+      </div>
+      <div class="card purple">
+        <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <h3>2 · Force uncertainty out</h3>
+        <p>Add: <em>"List your assumptions separately. Mark anything uncertain. Flag what needs confirmation from Risk or Legal."</em> Confident wrongness becomes visible doubt.</p>
+      </div>
+      <div class="card purple">
+        <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/></svg></div>
+        <h3>3 · Demand source pointers</h3>
+        <p>For every fact, ask for the <em>source page or section</em>. If the model can't cite it, it probably made it up. This works brilliantly for annual reports.</p>
+      </div>
+      <div class="card purple">
+        <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>4 · Separate facts from interpretation</h3>
+        <p>For regulation: <em>"What does the text literally say?"</em> then <em>"What's the business interpretation, marked as your view?"</em> Two lists, two confidence levels.</p>
+      </div>
+      <div class="card purple">
+        <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h3>5 · Always validate</h3>
+        <p>One human check per AI output. For numbers: open the source PDF, control-F the figure. For SQL: run it on a small sample. AI assists — humans approve.</p>
+      </div>
+      <div class="card grey">
+        <div class="card-icon-wrap" style="background:rgba(103,95,107,.12);"><svg viewBox="0 0 24 24" stroke="#675F6B"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+        <h3>What doesn't work</h3>
+        <p>"Be accurate." "Don't make things up." "Are you sure?" These sound reasonable but change almost nothing. Structure beats pleas.</p>
+      </div>
+    </div>
+
+    <div class="tip-box"><strong>Treasury rule of thumb.</strong> If an AI output will go into meeting minutes, a credit memo, a due diligence note, or a regulatory response — every number must be traceable to a source you can point at. No source, no number.</div>
+  </div>
+  <div class="slide" id="slide-7">
+    <div class="stag">03 — Reliable answers</div>
+    <h2>The Treasury<br><em>prompt template</em></h2>
+    <p class="subtitle">One reusable structure. Four labelled blocks. Once it's a habit, hallucinations drop and outputs become reviewable.</p>
+
+    <div class="prompt-box">
+<span class="hp">Role:</span> Act as a senior Treasury analyst.<br>
+<span class="ht">Task:</span> Extract / summarise / compare / draft …<br>
+<span class="hc">Context:</span> [paste regulation excerpt / annual report section / liquidity table / transcript]<br>
+<span class="hf">Constraints &amp; format:</span> Use only the provided information. Flag uncertainty. Show assumptions separately. Do not invent missing values. Cite source page or section. Output as a [table / executive summary / risk memo / SQL script / meeting minutes].
+    </div>
+    <div class="legend">
+      <div class="leg-item"><span class="leg-dot" style="background:rgba(128,79,145,.4)"></span>Role — who the AI acts as</div>
+      <div class="leg-item"><span class="leg-dot" style="background:rgba(227,0,44,.35)"></span>Task — the verb</div>
+      <div class="leg-item"><span class="leg-dot" style="background:rgba(37,31,48,.25)"></span>Context — the source material</div>
+      <div class="leg-item"><span class="leg-dot" style="background:rgba(103,95,107,.4)"></span>Constraints &amp; format — guard rails + shape</div>
+    </div>
+
+    <div class="sh">Worked example — regulation interpretation</div>
+    <div class="code"><span class="code-lbl">Prompt — copy &amp; adapt</span>
+<span class="k">Role:</span> Act as a banking regulatory analyst supporting Treasury.
+
+<span class="k">Task:</span> Use only the regulation excerpt below. Produce:
+1. Plain-English summary
+2. Concrete obligations for Treasury
+3. Data we'll need to comply
+4. Ambiguities for Legal / Compliance
+5. Items that should be escalated to leadership / committee
+
+<span class="k">Constraints:</span>
+- Do not add interpretation unless clearly marked as an assumption.
+- For each obligation, cite the article / paragraph.
+- If something isn't in the text, write "not stated".
+
+<span class="k">Regulation text:</span>
+[paste excerpt here]</div>
+
+    <div class="info-box"><strong>Why this works.</strong> Each labelled block does one job. The model can't quietly skip the constraints because they're a separate, named section. You can also reuse this skeleton for ten different tasks just by swapping the Task and Context blocks.</div>
+  </div>
+  <div class="slide" id="slide-8">
+    <div class="stag">03 — Reliable answers</div>
+    <h2>Hands-on #1 —<br><em>Team meeting minutes</em></h2>
+    <p class="subtitle">Everyone runs into the same problem: a one-hour meeting, three decisions, five action items, and by Friday nobody remembers who owns what. Let's fix that with one prompt you can reuse for every internal meeting.</p>
+
+    <div class="exercise">
+      <div class="ex-hdr">
+        <span class="ex-num">EX 1</span>
+        <span class="ex-title">Turn a meeting transcript into auditable minutes</span>
+        <span class="ex-time">~5 min</span>
+      </div>
+      <div class="ex-body">
+        <p><strong>Goal.</strong> A minutes draft where every decision has an owner, a deadline, and is traceable to the transcript. Works for any internal meeting — team stand-ups, project reviews, working groups, or committee sessions.</p>
+        <div class="ex-steps">
+          <div class="ex-step">Open Copilot in Teams (or Citadele AI Chat) and pick a recent meeting transcript / sample notes.</div>
+          <div class="ex-step">Paste the prompt below. Replace [paste transcript] with your text.</div>
+          <div class="ex-step">Read the output critically: does every "decision" actually appear in the transcript? If not, ask the model to flag it.</div>
+          <div class="ex-step">Validate decisions and ownership before sharing. AI drafts — humans approve.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code"><span class="code-lbl">Prompt — internal meeting minutes</span>
+<span class="k">Role:</span> Act as a meeting secretary for an internal team meeting.
+
+<span class="k">Task:</span> From the transcript below, draft minutes with this structure:
+1. Participants
+2. Agenda items discussed
+3. Key discussion points (concise)
+4. Decisions made
+5. Action items — owner + deadline + open questions
+6. Items requiring follow-up at the next meeting
+
+<span class="k">Constraints:</span>
+- Do not add decisions that are not clearly stated.
+- If an owner or deadline is unclear, write "to be confirmed".
+- Flag any unclear speakers or unresolved items.
+- Keep language neutral and factual.
+
+<span class="k">Transcript:</span>
+[paste transcript]</div>
+
+    <div class="tip-box"><strong>Pro move.</strong> After the first draft, send a follow-up message: <em>"Now list every claim in your minutes that you cannot trace back to a specific line in the transcript."</em> The model will surface its own gaps — which is exactly what you want before sharing the minutes with the team.</div>
+  </div>
+  <!-- ══ SLIDE 9: HANDS-ON #2 — ANNUAL REPORT EXTRACTION ══ -->
+  <div class="slide" id="slide-9">
+    <div class="stag">04 — Practice</div>
+    <h2>Hands-on #2 —<br><em>Annual report extraction</em></h2>
+    <p class="subtitle">Common Treasury task: pull the same handful of metrics from a partner bank's annual report — every quarter, sometimes for ten institutions. Let's automate the boring 80% and keep the human review for the 20% that matters.</p>
+
+    <div class="exercise">
+      <div class="ex-hdr">
+        <span class="ex-num">EX 2</span>
+        <span class="ex-title">Structured extraction with confidence scoring</span>
+        <span class="ex-time">~5 min</span>
+      </div>
+      <div class="ex-body">
+        <p><strong>Goal.</strong> A clean structured extraction with source page references and confidence flags — so a reviewer can spot-check three numbers in 60 seconds instead of re-reading the report.</p>
+        <div class="ex-steps">
+          <div class="ex-step">Open Citadele AI Chat. Pick a public annual report PDF (a counterparty you actually monitor — but only the public version).</div>
+          <div class="ex-step">Upload the PDF and paste the prompt below.</div>
+          <div class="ex-step">For every "High confidence" value: open the PDF, control-F the figure. Spend 60 seconds. Trust nothing the model can't cite.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code"><span class="code-lbl">Prompt — annual report extraction</span>
+<span class="k">Role:</span> Act as a financial data extraction analyst.
+
+<span class="k">Task:</span> From the annual report excerpt below, extract:
+- Total assets
+- Total equity
+- Net interest income
+- Net profit
+- Liquidity ratio (LCR / NSFR if available)
+- Capital adequacy ratio (CET1 / Total Capital)
+- Reporting currency
+- Reporting period
+
+<span class="k">Output format:</span>
+A table with columns:
+Metric | Value | Currency | Period | Source page/section | Confidence | Notes
+
+<span class="k">Constraints:</span>
+- If a value is not present, write "Not found". Do not estimate.
+- Confidence: High / Medium / Low — explain in Notes.
+- For each value, cite the page or section number.
+
+<span class="k">Annual report excerpt:</span>
+[paste excerpt]</div>
+
+    <div class="tip-box"><strong>Trade-up move.</strong> Once you've used this prompt three times, save it. Add the metric list your team actually tracks. The hand-tuned version of a generic prompt is worth ten new prompts written from scratch.</div>
+  </div>
+
+  <!-- ══ SLIDE 10: HANDS-ON #3 — TEAM BRIEFING ══ -->
+  <div class="slide" id="slide-10">
+    <div class="stag">04 — Practice</div>
+    <h2>Hands-on #3 —<br><em>Team briefing</em></h2>
+    <p class="subtitle">Five rating notes, three market commentaries, one weekly team meeting. Let AI do the first compression so your prep starts from a draft, not a blank page.</p>
+
+    <div class="exercise">
+      <div class="ex-hdr">
+        <span class="ex-num">EX 3</span>
+        <span class="ex-title">Treasury team briefing from rating &amp; market updates</span>
+        <span class="ex-time">~5 min</span>
+      </div>
+      <div class="ex-body">
+        <p><strong>Goal.</strong> A short, decision-ready briefing of what changed this week, oriented around what your team actually needs to discuss.</p>
+        <div class="ex-steps">
+          <div class="ex-step">Gather 2–3 public market or rating commentary excerpts (e.g. recent S&amp;P / Fitch / Moody's notes, ECB statements, market wrap).</div>
+          <div class="ex-step">Paste the prompt below. Replace [paste excerpts] with your sources.</div>
+          <div class="ex-step">Read the output: every line should be marked Fact or Interpretation. If something is unmarked, send a follow-up: <em>"Mark each line as Fact or Interpretation."</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code"><span class="code-lbl">Prompt — Treasury team briefing</span>
+<span class="k">Role:</span> Act as a senior Treasury market analyst.
+
+<span class="k">Task:</span> Compare the rating / market updates below. Produce a concise team briefing focused on:
+1. Changes relevant to liquidity risk
+2. Changes relevant to funding cost
+3. Sovereign / counterparty risk implications
+4. Items that should be escalated to leadership / committee
+5. Open questions for Risk / Finance
+
+<span class="k">Constraints:</span>
+- Use only the text provided. No outside information.
+- Mark each conclusion as Fact (from the source) or Interpretation (your view).
+- Maximum one page. Executive style.
+
+<span class="k">Source updates:</span>
+[paste 2-3 commentary excerpts]</div>
+
+    <div class="tip-box"><strong>Reuse pattern.</strong> Notice this prompt and EX 1 (minutes) and EX 2 (extraction) all share the same skeleton — Role · Task · Constraints · Source. That's the whole game. Once you have the skeleton, you fill in blanks instead of writing from scratch.</div>
+  </div>
+
+  <!-- ══ SLIDE 11: HANDS-ON #4 — VALIDATION (NEW) ══ -->
+  <div class="slide" id="slide-11">
+    <div class="stag">04 — Practice</div>
+    <h2>Hands-on #4 —<br><em>Validate the AI</em></h2>
+    <p class="subtitle">The most underrated AI skill: catching where it's wrong. This exercise turns AI into its own reviewer — useful any time the output will be read by someone senior or sent outside the team.</p>
+
+    <div class="exercise">
+      <div class="ex-hdr">
+        <span class="ex-num">EX 4</span>
+        <span class="ex-title">Use AI to audit AI — the second-pass prompt</span>
+        <span class="ex-time">~5 min</span>
+      </div>
+      <div class="ex-body">
+        <p><strong>Goal.</strong> Take any AI output you produced in EX 1, 2, or 3, and run a structured second pass that flags hallucinations, weak claims, and missing sources before a human review.</p>
+        <div class="ex-steps">
+          <div class="ex-step">Stay in the same chat (so the model has the source). Paste the validation prompt below.</div>
+          <div class="ex-step">Read the report carefully — anything in "Cannot be traced" or "Likely hallucinated" goes back to the source for manual check or removal.</div>
+          <div class="ex-step">Decide: send the cleaned version, or rewrite the parts the model itself flagged.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code"><span class="code-lbl">Prompt — second-pass validation</span>
+<span class="k">Role:</span> Act as a sceptical reviewer of your own previous answer.
+
+<span class="k">Task:</span> Audit the answer you just gave me. Produce four lists:
+
+1. <span class="e">Verified claims</span> — claims that are clearly supported by the source text I gave you. For each, cite the supporting page or sentence.
+2. <span class="e">Cannot be traced</span> — claims that sound plausible but you cannot point to a specific line in the source.
+3. <span class="e">Likely hallucinated</span> — anything you added from general knowledge rather than the source.
+4. <span class="e">Missing</span> — anything material in the source that you left out of your answer.
+
+<span class="k">Constraints:</span>
+- Be ruthless. It is better to flag too many items than to miss one.
+- Do not rewrite the answer in this step — just produce the four lists.
+- If you cannot find supporting text for a claim, it goes in list 2 or 3 by default.</div>
+
+    <div class="sh">Common AI risks this exercise catches</div>
+    <ul class="x-list" style="margin-bottom:14px;">
+      <li><strong>Confident hallucination.</strong> The model invents a number, a quote, a regulatory article that sounds right. Validation forces a citation; no citation = remove.</li>
+      <li><strong>Silent omission.</strong> The model skipped a paragraph in the source because it didn't fit the structure asked for. The "Missing" list catches this.</li>
+      <li><strong>Smoothed-over edge cases.</strong> The model averaged out a contradiction in the source instead of flagging it. The validation pass surfaces it.</li>
+      <li><strong>Confusing recall with reading.</strong> The model knows the topic generally and answered from training memory rather than your source. List 3 catches this.</li>
+    </ul>
+
+    <div class="tip-box"><strong>Why this is the best habit you can build.</strong> Treasury work eventually leaves your inbox — to leadership, to committee, to auditors, to regulators. A 30-second validation pass before sending is the cheapest insurance policy you'll ever buy. AI assists; humans approve.</div>
+  </div>
+
+  <!-- ══ SLIDE 12: CLOSE ══ -->
+  <div class="slide" id="slide-12">
+    <div class="stag">05 — Close</div>
+    <h2>Three things<br><em>for Monday</em></h2>
+    <p class="subtitle">Small commitments beat big plans. Pick one, two, or all three.</p>
+
+    <div class="grid3" style="margin-bottom:22px;">
+      <div class="card red">
+        <div class="card-icon-wrap" style="background:rgba(227,0,44,.10);"><svg viewBox="0 0 24 24" stroke="#E3002C"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg></div>
+        <h3>1 · Run one meeting minutes draft</h3>
+        <p>Take your next team meeting transcript, paste the EX 1 prompt into Copilot or Citadele AI. Compare what AI produced with what you'd have written. Note one thing it got wrong, one thing it got right.</p>
+      </div>
+      <div class="card red">
+        <div class="card-icon-wrap" style="background:rgba(227,0,44,.10);"><svg viewBox="0 0 24 24" stroke="#E3002C"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3>2 · Save one prompt skeleton</h3>
+        <p>Pick the template that matches your most repeated task (extraction, minutes, regulation, market note). Save it somewhere you'll find it — Confluence, OneNote, sticky note. Reuse beats rewrite.</p>
+      </div>
+      <div class="card red">
+        <div class="card-icon-wrap" style="background:rgba(227,0,44,.10);"><svg viewBox="0 0 24 24" stroke="#E3002C"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>3 · Bring one use case back</h3>
+        <p>Spot one repetitive task in your week — one only you do, every week, manually. Bring it to the next team stand-up. Three of those become Treasury's first AI automation backlog.</p>
+      </div>
+    </div>
+
+    <div style="background:#FFF8F9;border:1px solid rgba(227,0,44,.18);border-left:4px solid var(--red);border-radius:6px;padding:18px 22px;text-align:center;">
+      <div style="font-size:18px;font-weight:700;color:var(--dark);margin-bottom:8px;">Thank you.</div>
+      <div style="font-size:13.5px;color:var(--text-muted);line-height:1.6;max-width:560px;margin:0 auto;">Questions? Bring them to the next stand-up — or save them for the follow-up session.</div>
+      <button class="btn btn-primary" onclick="goTo(0)" style="margin-top:14px;">↩ Back to start</button>
+    </div>
+  </div>
+</main>
+
+<script>
+let cur = 0;
+const TOTAL = 13;
+const seen = new Set([0]);
+
+const CRUMBS = [
+  'Welcome & Goals',
+  '1.1 — AI → ML → DL → LLMs',
+  '1.2 — What are tokens?',
+  '1.3 — Inside a prompt flow',
+  '2.1 — Tools, data & security',
+  '2.2 — Which model for whom',
+  '3.1 — Why AI hallucinates',
+  '3.2 — Treasury prompt template',
+  '3.3 — Hands-on #1: Meeting minutes',
+  '4.1 — Hands-on #2: Annual report extraction',
+  '4.2 — Hands-on #3: Team briefing',
+  '4.3 — Hands-on #4: Validate the AI',
+  '5.1 — Three things for Monday'
+];
+
+function goTo(n) {
+  document.getElementById('slide-' + cur).classList.remove('active');
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  seen.add(n); cur = n;
+  document.getElementById('slide-' + n).classList.add('active');
+  const navEl = document.querySelector('[data-slide="' + n + '"]');
+  if (navEl) navEl.classList.add('active');
+  seen.forEach(i => {
+    const ni = document.querySelector('[data-slide="' + i + '"]');
+    if (ni && i !== n) ni.classList.add('done');
+    const chk = document.getElementById('chk-' + i);
+    if (chk && i !== n) chk.textContent = '✓';
+  });
+  const pct = Math.round(seen.size / TOTAL * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('crumb').innerHTML = 'Module: <span>' + CRUMBS[n] + '</span>';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function next() { if (cur < TOTAL - 1) goTo(cur + 1); }
+function prev() { if (cur > 0) goTo(cur - 1); }
+
+document.addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prev();
+});
+</script>
+</body>
+</html>
